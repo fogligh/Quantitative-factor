@@ -1,0 +1,2 @@
+﻿series_name,n,mean,std,skewness,kurtosis,shapiro_stat,shapiro_p,shapiro_normal,jb_stat,jb_p,jb_normal,dp_stat,dp_p,dp_normal,overall,is_normal
+Market Returns (Combined),234,0.0012912709916978386,0.02743445350953026,0.22958474456940928,1.385715930549548,0.977948210588423,0.00103589518895839,False,19.295605977832697,6.456726631965377e-05,False,11.03130031921475,0.004023310693832536,False,不符合正态分布,False

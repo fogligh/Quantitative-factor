@@ -1,0 +1,11 @@
+{
+  "start_date": "2020-01-01",
+  "end_date": "2026-02-27",
+  "initial_price": 30000.0,
+  "selected_categories": [
+    3,
+    4,
+    5
+  ],
+  "custom_factors": []
+}

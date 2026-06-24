@@ -1,0 +1,2 @@
+﻿series_name,adf_stat,adf_p,adf_conclusion,kpss_stat,kpss_p,kpss_conclusion,overall,is_random_walk
+Market Returns (Combined),-8.739691756130405,3.032451153804513e-14,平稳,0.13529139629352646,0.1,平稳,平稳（非随机游走）,False
