@@ -1,0 +1,136 @@
+================================================================================
+股票数据Lasso回归分析报告 - 稀疏筛选有效因子
+================================================================================
+
+1. 数据概况
+----------------------------------------
+  原始数据形状: (12103, 92)
+  分析数据形状: (9403, 86)
+  样本数量: 9403
+  初始特征数量: 85
+  目标变量: forward_return_20d
+  特征列表: open, high, low, close, close.1, change, pct_chg, vol, amount, pre_close, daily_return, log_return, cum_return, mtm_5d, mtm_10d, mtm_20d, mtm_30d, mtm_60d, mtm_120d, mtm_250d, volatility_5d, volatility_10d, volatility_20d, volatility_30d, volatility_60d, volatility_annual, ma_5, ma_10, ma_20, ma_30, ma_60, ma_120, ma_250, high_20, low_20, pct_from_high_20, pct_from_low_20, high_60, low_60, pct_from_high_60, pct_from_low_60, high_120, low_120, pct_from_high_120, pct_from_low_120, pct_from_ma_20, pct_from_ma_60, volume_ma_5, volume_ma_10, volume_ma_20, volume_ratio, amplitude, tr, atr_14, market_cap_proxy, daily_return_neutral, log_return_neutral, cum_return_neutral, mtm_5d_neutral, mtm_10d_neutral, mtm_20d_neutral, mtm_30d_neutral, mtm_60d_neutral, mtm_120d_neutral, mtm_250d_neutral, volatility_5d_neutral, volatility_10d_neutral, volatility_20d_neutral, volatility_30d_neutral, volatility_60d_neutral, volatility_annual_neutral, pct_from_high_20_neutral, pct_from_low_20_neutral, pct_from_high_60_neutral, pct_from_low_60_neutral, pct_from_high_120_neutral, pct_from_low_120_neutral, pct_from_ma_20_neutral, pct_from_ma_60_neutral, volume_ratio_neutral, amplitude_neutral, atr_14_neutral, forward_return_1d, forward_return_5d, forward_return_10d
+  非数值列（已保留但未用于分析）: ts_code, trade_date, is_limit_up, is_limit_down, is_outlier, industry
+
+2. Lasso回归分析结果
+----------------------------------------
+  最优正则化参数 (alpha): 0.013219
+  训练集MSE: 0.9865
+  测试集MSE: 1.0474
+  训练集R²: 0.0026
+  测试集R²: 0.0020
+
+3. 特征筛选结果（稀疏性分析）
+----------------------------------------
+  有效因子数量（系数非零）: 8
+  被剔除因子数量（系数为零）: 77
+  特征稀疏度: 90.59%
+
+4. 有效因子列表（按重要性排序）
+----------------------------------------
+  forward_return_1d   :    -0.0169  (负向影响)
+  pct_from_high_20_neutral:    -0.0145  (负向影响)
+  pct_from_high_120   :    -0.0123  (负向影响)
+  market_cap_proxy    :    -0.0073  (负向影响)
+  volatility_10d      :    -0.0057  (负向影响)
+  mtm_250d            :    -0.0030  (负向影响)
+  cum_return          :    -0.0008  (负向影响)
+  mtm_30d_neutral     :     0.0000  (正向影响)
+
+5. 被剔除因子列表
+----------------------------------------
+  open
+  high
+  low
+  close
+  close.1
+  change
+  pct_chg
+  vol
+  amount
+  pre_close
+  daily_return
+  log_return
+  mtm_5d
+  mtm_10d
+  mtm_20d
+  mtm_30d
+  mtm_60d
+  mtm_120d
+  volatility_5d
+  volatility_20d
+  volatility_30d
+  volatility_60d
+  volatility_annual
+  ma_5
+  ma_10
+  ma_20
+  ma_30
+  ma_60
+  ma_120
+  ma_250
+  high_20
+  low_20
+  pct_from_high_20
+  pct_from_low_20
+  high_60
+  low_60
+  pct_from_high_60
+  pct_from_low_60
+  high_120
+  low_120
+  pct_from_low_120
+  pct_from_ma_20
+  pct_from_ma_60
+  volume_ma_5
+  volume_ma_10
+  volume_ma_20
+  volume_ratio
+  amplitude
+  tr
+  atr_14
+  daily_return_neutral
+  log_return_neutral
+  cum_return_neutral
+  mtm_5d_neutral
+  mtm_10d_neutral
+  mtm_20d_neutral
+  mtm_60d_neutral
+  mtm_120d_neutral
+  mtm_250d_neutral
+  volatility_5d_neutral
+  volatility_10d_neutral
+  volatility_20d_neutral
+  volatility_30d_neutral
+  volatility_60d_neutral
+  volatility_annual_neutral
+  pct_from_low_20_neutral
+  pct_from_high_60_neutral
+  pct_from_low_60_neutral
+  pct_from_high_120_neutral
+  pct_from_low_120_neutral
+  pct_from_ma_20_neutral
+  pct_from_ma_60_neutral
+  volume_ratio_neutral
+  amplitude_neutral
+  atr_14_neutral
+  forward_return_5d
+  forward_return_10d
+
+6. 结论与建议
+----------------------------------------
+  6.1 模型性能: 测试集R² = 0.0020，模型拟合效果较差，建议增加特征或调整参数。
+  6.2 特征筛选: 从85个特征中筛选出8个有效因子，稀疏度为90.59%。
+  6.3 正则化参数: 最优alpha = 0.013219
+      正则化强度适中，特征筛选平衡。
+
+  6.4 主要影响因素（Top 5）:
+    - forward_return_1d: 负向影响（系数 = -0.0169）
+    - pct_from_high_20_neutral: 负向影响（系数 = -0.0145）
+    - pct_from_high_120: 负向影响（系数 = -0.0123）
+    - market_cap_proxy: 负向影响（系数 = -0.0073）
+    - volatility_10d: 负向影响（系数 = -0.0057）
+
+================================================================================
+报告生成时间: 2026-06-29 09:17:41
+================================================================================

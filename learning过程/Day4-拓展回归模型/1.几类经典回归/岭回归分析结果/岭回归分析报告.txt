@@ -1,0 +1,135 @@
+================================================================================
+股票数据岭回归分析报告
+================================================================================
+
+1. 数据概况
+----------------------------------------
+  原始数据形状: (12103, 92)
+  分析数据形状: (9403, 86)
+  样本数量: 9403
+  特征数量: 85
+  目标变量: forward_return_20d
+  特征列表: open, high, low, close, close.1, change, pct_chg, vol, amount, pre_close, daily_return, log_return, cum_return, mtm_5d, mtm_10d, mtm_20d, mtm_30d, mtm_60d, mtm_120d, mtm_250d, volatility_5d, volatility_10d, volatility_20d, volatility_30d, volatility_60d, volatility_annual, ma_5, ma_10, ma_20, ma_30, ma_60, ma_120, ma_250, high_20, low_20, pct_from_high_20, pct_from_low_20, high_60, low_60, pct_from_high_60, pct_from_low_60, high_120, low_120, pct_from_high_120, pct_from_low_120, pct_from_ma_20, pct_from_ma_60, volume_ma_5, volume_ma_10, volume_ma_20, volume_ratio, amplitude, tr, atr_14, market_cap_proxy, daily_return_neutral, log_return_neutral, cum_return_neutral, mtm_5d_neutral, mtm_10d_neutral, mtm_20d_neutral, mtm_30d_neutral, mtm_60d_neutral, mtm_120d_neutral, mtm_250d_neutral, volatility_5d_neutral, volatility_10d_neutral, volatility_20d_neutral, volatility_30d_neutral, volatility_60d_neutral, volatility_annual_neutral, pct_from_high_20_neutral, pct_from_low_20_neutral, pct_from_high_60_neutral, pct_from_low_60_neutral, pct_from_high_120_neutral, pct_from_low_120_neutral, pct_from_ma_20_neutral, pct_from_ma_60_neutral, volume_ratio_neutral, amplitude_neutral, atr_14_neutral, forward_return_1d, forward_return_5d, forward_return_10d
+  非数值列（已保留但未用于分析）: ts_code, trade_date, is_limit_up, is_limit_down, is_outlier, industry
+
+2. 多重共线性检测
+----------------------------------------
+  矩阵条件数: 36240101856508776.00
+  高度相关特征对数量: 284
+  前5对最高相关特征:
+    - open ↔ high: 0.9995
+    - open ↔ low: 0.9997
+    - open ↔ close: 0.9992
+    - open ↔ close.1: 0.9998
+    - open ↔ pre_close: 0.9998
+
+3. 岭回归分析结果
+----------------------------------------
+  最优正则化参数 (alpha): 10000.000000
+  训练集MSE: 0.9849
+  测试集MSE: 1.0480
+  训练集R²: 0.0042
+  测试集R²: 0.0014
+
+4. 特征系数（按重要性排序）
+----------------------------------------
+  forward_return_1d   :    -0.0130  (绝对值: 0.0130)
+  pct_from_high_20_neutral:    -0.0106  (绝对值: 0.0106)
+  pct_from_high_20    :    -0.0105  (绝对值: 0.0105)
+  pct_from_high_120   :    -0.0086  (绝对值: 0.0086)
+  pct_from_high_120_neutral:    -0.0083  (绝对值: 0.0083)
+  volatility_10d      :    -0.0066  (绝对值: 0.0066)
+  volatility_10d_neutral:    -0.0061  (绝对值: 0.0061)
+  vol                 :    -0.0058  (绝对值: 0.0058)
+  mtm_30d_neutral     :     0.0058  (绝对值: 0.0058)
+  market_cap_proxy    :    -0.0054  (绝对值: 0.0054)
+  amount              :    -0.0054  (绝对值: 0.0054)
+  change              :    -0.0052  (绝对值: 0.0052)
+  pct_from_ma_60_neutral:     0.0044  (绝对值: 0.0044)
+  mtm_30d             :     0.0042  (绝对值: 0.0042)
+  atr_14              :    -0.0039  (绝对值: 0.0039)
+  cum_return          :    -0.0039  (绝对值: 0.0039)
+  volatility_5d_neutral:     0.0039  (绝对值: 0.0039)
+  amplitude           :    -0.0037  (绝对值: 0.0037)
+  volatility_60d      :    -0.0036  (绝对值: 0.0036)
+  mtm_250d            :    -0.0034  (绝对值: 0.0034)
+  pct_from_low_120    :    -0.0033  (绝对值: 0.0033)
+  atr_14_neutral      :    -0.0033  (绝对值: 0.0033)
+  cum_return_neutral  :    -0.0032  (绝对值: 0.0032)
+  forward_return_10d  :     0.0030  (绝对值: 0.0030)
+  pct_from_low_20_neutral:     0.0029  (绝对值: 0.0029)
+  volatility_60d_neutral:    -0.0028  (绝对值: 0.0028)
+  amplitude_neutral   :    -0.0028  (绝对值: 0.0028)
+  mtm_250d_neutral    :    -0.0026  (绝对值: 0.0026)
+  pct_from_ma_60      :     0.0026  (绝对值: 0.0026)
+  pct_from_high_60    :    -0.0026  (绝对值: 0.0026)
+  volatility_5d       :     0.0025  (绝对值: 0.0025)
+  pct_from_high_60_neutral:    -0.0024  (绝对值: 0.0024)
+  pct_from_low_120_neutral:    -0.0024  (绝对值: 0.0024)
+  mtm_20d             :    -0.0022  (绝对值: 0.0022)
+  mtm_120d_neutral    :     0.0019  (绝对值: 0.0019)
+  daily_return_neutral:     0.0017  (绝对值: 0.0017)
+  pct_from_ma_20_neutral:     0.0017  (绝对值: 0.0017)
+  forward_return_5d   :     0.0017  (绝对值: 0.0017)
+  log_return_neutral  :     0.0016  (绝对值: 0.0016)
+  mtm_60d_neutral     :     0.0016  (绝对值: 0.0016)
+  volatility_30d      :    -0.0016  (绝对值: 0.0016)
+  pct_from_low_20     :     0.0016  (绝对值: 0.0016)
+  daily_return        :     0.0015  (绝对值: 0.0015)
+  pct_from_low_60_neutral:     0.0014  (绝对值: 0.0014)
+  mtm_5d_neutral      :     0.0014  (绝对值: 0.0014)
+  log_return          :     0.0014  (绝对值: 0.0014)
+  mtm_20d_neutral     :    -0.0014  (绝对值: 0.0014)
+  volume_ratio_neutral:     0.0013  (绝对值: 0.0013)
+  volume_ma_5         :     0.0012  (绝对值: 0.0012)
+  mtm_10d             :    -0.0012  (绝对值: 0.0012)
+  low_120             :     0.0012  (绝对值: 0.0012)
+  low_60              :     0.0010  (绝对值: 0.0010)
+  high_20             :     0.0010  (绝对值: 0.0010)
+  ma_30               :     0.0009  (绝对值: 0.0009)
+  low_20              :     0.0009  (绝对值: 0.0009)
+  mtm_5d              :     0.0008  (绝对值: 0.0008)
+  pct_from_ma_20      :     0.0008  (绝对值: 0.0008)
+  volume_ma_10        :     0.0007  (绝对值: 0.0007)
+  volatility_annual_neutral:     0.0007  (绝对值: 0.0007)
+  volatility_20d_neutral:     0.0007  (绝对值: 0.0007)
+  volatility_30d_neutral:    -0.0006  (绝对值: 0.0006)
+  mtm_120d            :     0.0006  (绝对值: 0.0006)
+  ma_60               :     0.0005  (绝对值: 0.0005)
+  ma_20               :     0.0005  (绝对值: 0.0005)
+  mtm_10d_neutral     :    -0.0005  (绝对值: 0.0005)
+  volatility_20d      :    -0.0004  (绝对值: 0.0004)
+  volatility_annual   :    -0.0004  (绝对值: 0.0004)
+  volume_ma_20        :    -0.0004  (绝对值: 0.0004)
+  ma_120              :     0.0004  (绝对值: 0.0004)
+  pre_close           :     0.0004  (绝对值: 0.0004)
+  close.1             :     0.0004  (绝对值: 0.0004)
+  ma_5                :     0.0003  (绝对值: 0.0003)
+  high_120            :     0.0003  (绝对值: 0.0003)
+  volume_ratio        :     0.0003  (绝对值: 0.0003)
+  mtm_60d             :     0.0003  (绝对值: 0.0003)
+  pct_chg             :    -0.0003  (绝对值: 0.0003)
+  high_60             :     0.0003  (绝对值: 0.0003)
+  ma_10               :     0.0002  (绝对值: 0.0002)
+  open                :     0.0002  (绝对值: 0.0002)
+  low                 :     0.0002  (绝对值: 0.0002)
+  high                :     0.0002  (绝对值: 0.0002)
+  ma_250              :     0.0001  (绝对值: 0.0001)
+  close               :     0.0001  (绝对值: 0.0001)
+  tr                  :    -0.0001  (绝对值: 0.0001)
+  pct_from_low_60     :     0.0000  (绝对值: 0.0000)
+
+5. 结论与建议
+----------------------------------------
+  5.1 多重共线性: 数据中存在明显的多重共线性，使用岭回归可以有效缓解此问题。
+  5.2 模型性能: 测试集R² = 0.0014，模型拟合效果较差，建议增加特征或使用更复杂的模型。
+  5.3 正则化参数: 最优alpha = 10000.000000，正则化强度较大，模型偏向简化。
+
+  5.4 主要影响因素:
+    - forward_return_1d: 负向影响（系数 = -0.0130）
+    - pct_from_high_20_neutral: 负向影响（系数 = -0.0106）
+    - pct_from_high_20: 负向影响（系数 = -0.0105）
+
+================================================================================
+报告生成时间: 2026-06-29 09:08:38
+================================================================================

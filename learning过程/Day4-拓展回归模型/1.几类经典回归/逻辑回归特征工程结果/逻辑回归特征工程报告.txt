@@ -1,0 +1,73 @@
+================================================================================
+股票数据逻辑回归特征工程报告 - 因子二分类训练 (up/drop)
+================================================================================
+
+1. 数据概况
+----------------------------------------
+  原始数据形状: (12103, 92)
+  特征工程后形状: (9399, 98)
+  原始特征数量: 85
+  衍生特征数量: 93
+  目标变量: forward_return_20d
+  up样本数: 2944
+  drop样本数: 6455
+  up比例: 31.32%
+
+2. 衍生特征列表
+----------------------------------------
+  open_close_ratio
+  ma5_ma20_cross
+  ma5_ma10_cross
+  volatility
+  close_ma20_ratio
+  close_ma10_ratio
+  high_low_ratio
+  close_ma5_ratio
+
+3. 特征选择结果
+----------------------------------------
+  方差过滤后特征数: 59
+  互信息选择后特征数: 50
+  RFE选择后特征数: 20
+  RFE选中的特征: vol, mtm_5d, mtm_20d, volatility_60d, ma_250, low_60, low_120, pct_from_ma_20, volume_ma_5, amplitude, mtm_5d_neutral, mtm_20d_neutral, pct_from_high_20_neutral, pct_from_ma_20_neutral, amplitude_neutral, atr_14_neutral, open_close_ratio, high_low_ratio, close_ma20_ratio, ma5_ma20_cross
+
+4. 模型最优参数
+----------------------------------------
+  C: 0.1
+  class_weight: balanced
+  penalty: l2
+  solver: saga
+
+5. 模型性能评估 (up vs drop)
+----------------------------------------
+  训练集准确率: 0.5578
+  测试集准确率: 0.5521
+  测试集精确率: 0.3364
+  测试集召回率: 0.5206
+  测试集F1分数: 0.4087
+  测试集AUC: 0.5531
+
+6. 混淆矩阵 (up/drop)
+----------------------------------------
+              预测drop  预测up
+  实际drop         747        574
+  实际up           268        291
+
+7. Top 10 重要特征
+----------------------------------------
+  volatility_60d      :     0.5858 (positive impact on up)
+  volume_ma_5         :    -0.4281 (negative impact on up)
+  open_close_ratio    :     0.4176 (positive impact on up)
+  vol                 :    -0.3763 (negative impact on up)
+  amplitude_neutral   :     0.3529 (positive impact on up)
+  pct_from_high_20_neutral:    -0.3224 (negative impact on up)
+  mtm_20d_neutral     :     0.3182 (positive impact on up)
+  amplitude           :     0.2750 (positive impact on up)
+  mtm_20d             :     0.2553 (positive impact on up)
+  mtm_5d              :    -0.2360 (negative impact on up)
+
+8. 特征工程结论
+----------------------------------------
+  8.1 特征有效性: 通过特征工程将特征从85个扩展至93个
+  8.2 特征筛选: RFE从93个特征中筛选出20个关键因子
+  8.3 模型性能: 测试集准确率 55.21%, AUC 0.5531，特征工程有效

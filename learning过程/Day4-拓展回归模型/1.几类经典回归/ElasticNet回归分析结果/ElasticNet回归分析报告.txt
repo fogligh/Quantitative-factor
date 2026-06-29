@@ -1,0 +1,143 @@
+================================================================================
+股票数据ElasticNet弹性网络回归分析报告
+平衡L1/L2正则化 - 特征筛选与共线性处理
+================================================================================
+
+1. 数据概况
+----------------------------------------
+  原始数据形状: (12103, 92)
+  分析数据形状: (9403, 86)
+  样本数量: 9403
+  初始特征数量: 85
+  目标变量: forward_return_20d
+  特征列表: open, high, low, close, close.1, change, pct_chg, vol, amount, pre_close, daily_return, log_return, cum_return, mtm_5d, mtm_10d, mtm_20d, mtm_30d, mtm_60d, mtm_120d, mtm_250d, volatility_5d, volatility_10d, volatility_20d, volatility_30d, volatility_60d, volatility_annual, ma_5, ma_10, ma_20, ma_30, ma_60, ma_120, ma_250, high_20, low_20, pct_from_high_20, pct_from_low_20, high_60, low_60, pct_from_high_60, pct_from_low_60, high_120, low_120, pct_from_high_120, pct_from_low_120, pct_from_ma_20, pct_from_ma_60, volume_ma_5, volume_ma_10, volume_ma_20, volume_ratio, amplitude, tr, atr_14, market_cap_proxy, daily_return_neutral, log_return_neutral, cum_return_neutral, mtm_5d_neutral, mtm_10d_neutral, mtm_20d_neutral, mtm_30d_neutral, mtm_60d_neutral, mtm_120d_neutral, mtm_250d_neutral, volatility_5d_neutral, volatility_10d_neutral, volatility_20d_neutral, volatility_30d_neutral, volatility_60d_neutral, volatility_annual_neutral, pct_from_high_20_neutral, pct_from_low_20_neutral, pct_from_high_60_neutral, pct_from_low_60_neutral, pct_from_high_120_neutral, pct_from_low_120_neutral, pct_from_ma_20_neutral, pct_from_ma_60_neutral, volume_ratio_neutral, amplitude_neutral, atr_14_neutral, forward_return_1d, forward_return_5d, forward_return_10d
+  非数值列（已保留但未用于分析）: ts_code, trade_date, is_limit_up, is_limit_down, is_outlier, industry
+
+2. ElasticNet最优参数
+----------------------------------------
+  最优alpha值: 0.115140
+  最优L1比例: 0.1000
+  L2比例: 0.9000
+  正则化强度: 较强
+  模型倾向: L2(Ridge)
+
+3. 模型性能评估
+----------------------------------------
+  训练集MSE: 0.9863
+  测试集MSE: 1.0474
+  训练集R²: 0.0028
+  测试集R²: 0.0020
+
+4. 特征筛选结果（稀疏性分析）
+----------------------------------------
+  有效因子数量（系数非零）: 11
+  被剔除因子数量（系数为零）: 74
+  特征稀疏度: 87.06%
+
+5. 有效因子列表（按重要性排序）
+----------------------------------------
+  forward_return_1d   :    -0.0168  (负向影响)
+  pct_from_high_120   :    -0.0126  (负向影响)
+  pct_from_high_20_neutral:    -0.0094  (负向影响)
+  volatility_10d      :    -0.0075  (负向影响)
+  pct_from_high_20    :    -0.0069  (负向影响)
+  market_cap_proxy    :    -0.0042  (负向影响)
+  amount              :    -0.0037  (负向影响)
+  mtm_250d            :    -0.0033  (负向影响)
+  mtm_30d_neutral     :     0.0028  (正向影响)
+  cum_return          :    -0.0021  (负向影响)
+  vol                 :    -0.0001  (负向影响)
+
+6. 被剔除因子列表
+----------------------------------------
+  open
+  high
+  low
+  close
+  close.1
+  change
+  pct_chg
+  pre_close
+  daily_return
+  log_return
+  mtm_5d
+  mtm_10d
+  mtm_20d
+  mtm_30d
+  mtm_60d
+  mtm_120d
+  volatility_5d
+  volatility_20d
+  volatility_30d
+  volatility_60d
+  volatility_annual
+  ma_5
+  ma_10
+  ma_20
+  ma_30
+  ma_60
+  ma_120
+  ma_250
+  high_20
+  low_20
+  pct_from_low_20
+  high_60
+  low_60
+  pct_from_high_60
+  pct_from_low_60
+  high_120
+  low_120
+  pct_from_low_120
+  pct_from_ma_20
+  pct_from_ma_60
+  volume_ma_5
+  volume_ma_10
+  volume_ma_20
+  volume_ratio
+  amplitude
+  tr
+  atr_14
+  daily_return_neutral
+  log_return_neutral
+  cum_return_neutral
+  mtm_5d_neutral
+  mtm_10d_neutral
+  mtm_20d_neutral
+  mtm_60d_neutral
+  mtm_120d_neutral
+  mtm_250d_neutral
+  volatility_5d_neutral
+  volatility_10d_neutral
+  volatility_20d_neutral
+  volatility_30d_neutral
+  volatility_60d_neutral
+  volatility_annual_neutral
+  pct_from_low_20_neutral
+  pct_from_high_60_neutral
+  pct_from_low_60_neutral
+  pct_from_high_120_neutral
+  pct_from_low_120_neutral
+  pct_from_ma_20_neutral
+  pct_from_ma_60_neutral
+  volume_ratio_neutral
+  amplitude_neutral
+  atr_14_neutral
+  forward_return_5d
+  forward_return_10d
+
+7. 结论与建议
+----------------------------------------
+  7.1 模型性能: 测试集R² = 0.0020，模型拟合效果较差，建议增加特征或调整参数。
+  7.2 特征筛选: 从85个特征中筛选出11个有效因子，稀疏度为87.06%。
+  7.3 正则化平衡: L1比例 = 0.10，模型偏向Ridge回归，更注重共线性处理。
+
+  7.4 主要影响因素（Top 5）:
+    - forward_return_1d: 负向影响（系数 = -0.0168）
+    - pct_from_high_120: 负向影响（系数 = -0.0126）
+    - pct_from_high_20_neutral: 负向影响（系数 = -0.0094）
+    - volatility_10d: 负向影响（系数 = -0.0075）
+    - pct_from_high_20: 负向影响（系数 = -0.0069）
+
+================================================================================
+报告生成时间: 2026-06-29 09:32:11
+================================================================================
