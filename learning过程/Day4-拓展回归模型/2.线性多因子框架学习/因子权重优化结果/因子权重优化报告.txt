@@ -1,0 +1,64 @@
+================================================================================
+股票数据因子组合权重优化报告
+基于回归系数分配仓位
+================================================================================
+
+1. 数据概况
+----------------------------------------
+  原始数据形状: (12103, 92)
+  分析数据形状: (9403, 87)
+  特征数量: 85
+  目标变量: forward_return_20d
+  训练集: 6582 样本
+  验证集: 1410 样本
+  测试集: 1411 样本
+
+2. 模型正则化参数
+----------------------------------------
+  Ridge最优alpha: 10000.000000
+  Lasso最优alpha: 0.037649
+  Lasso非零系数: 2/85
+  ElasticNet最优alpha: 0.071969
+  ElasticNet最优l1_ratio: 0.5000
+  ElasticNet非零系数: 3/85
+
+3. 组合策略表现
+----------------------------------------
+          Strategy        R²     RMSE      MAE                                                                                          Top_Factors
+               OLS -4.005144 2.129932 1.322591                                                            [pre_close, close.1, close, change, high]
+             Ridge -0.051570 0.976285 0.724471 [forward_return_1d, pct_from_high_120, pct_from_high_120_neutral, cum_return, volatility_5d_neutral]
+             Lasso -0.631063 1.215886 0.973671                                              [pct_from_high_120, forward_return_1d, low, high, open]
+        ElasticNet -0.597508 1.203314 0.959051                                        [pct_from_high_120, forward_return_1d, cum_return, high, low]
+      Equal_Weight -2.750735 1.843807 1.189758                                                            [pre_close, close.1, close, change, high]
+Performance_Weight -2.750735 1.843807 1.189758                                                            [pre_close, close.1, close, change, high]
+
+4. 最佳策略推荐
+----------------------------------------
+  最佳策略: Ridge
+  R²: -0.0516
+  RMSE: 0.9763
+  MAE: 0.7245
+  Top 5 Factors: forward_return_1d, pct_from_high_120, pct_from_high_120_neutral, cum_return, volatility_5d_neutral
+
+5. 最佳策略Top 10因子权重
+----------------------------------------
+  forward_return_1d   : 0.0714
+  pct_from_high_120   : 0.0427
+  pct_from_high_120_neutral: 0.0392
+  cum_return          : 0.0335
+  volatility_5d_neutral: 0.0315
+  volume_ratio_neutral: 0.0287
+  cum_return_neutral  : 0.0269
+  mtm_250d            : 0.0257
+  change              : 0.0255
+  forward_return_5d   : 0.0252
+
+6. 结论与建议
+----------------------------------------
+  6.1 Ridge模型表现最佳，建议使用该模型的因子权重
+  6.2 模型预测效果较差 (R² < 0.5)，建议增加特征或优化模型
+
+  6.3 仓位分配建议:
+    - 权重越高的因子应分配更多仓位
+    - 关注正系数因子（做多信号）和负系数因子（做空信号）
+    - 定期重新计算权重，保持因子时效性
