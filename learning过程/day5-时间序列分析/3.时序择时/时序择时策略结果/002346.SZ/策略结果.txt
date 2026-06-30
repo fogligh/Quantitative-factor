@@ -1,0 +1,14 @@
+股票: 002346.SZ
+==================================================
+择时策略表现
+==================================================
+
+total_return: -15.1401%
+buy_hold_return: 4.8936%
+annual_return: -4.1795%
+buy_hold_annual: 0.0125
+sharpe_ratio: -0.5091
+max_drawdown: -35.3615%
+win_rate: 0.4754
+strategy_volatility: 0.1271
+buy_hold_volatility: 0.4627

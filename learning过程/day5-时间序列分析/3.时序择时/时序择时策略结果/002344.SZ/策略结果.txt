@@ -1,0 +1,14 @@
+股票: 002344.SZ
+==================================================
+择时策略表现
+==================================================
+
+total_return: -8.2130%
+buy_hold_return: 13.9706%
+annual_return: -2.2041%
+buy_hold_annual: 0.0346
+sharpe_ratio: -0.4311
+max_drawdown: -30.8411%
+win_rate: 0.5052
+strategy_volatility: 0.1078
+buy_hold_volatility: 0.3431
