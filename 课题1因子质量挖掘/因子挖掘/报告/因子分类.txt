@@ -1,0 +1,36 @@
+因子分类总结
+==================================================
+
+价格因子: 7个因子
+  示例: open, high, low, close, pre_close
+
+成交量因子: 6个因子
+  示例: vol, amount, volume_ma_5, volume_ma_10, volume_ma_20
+
+收益率因子: 17个因子
+  示例: daily_return, log_return, cum_return, mtm_5d, mtm_10d
+
+波动率因子: 12个因子
+  示例: volatility_5d, volatility_10d, volatility_20d, volatility_30d, volatility_60d
+
+移动平均线: 7个因子
+  示例: ma_5, ma_10, ma_20, ma_30, ma_60
+
+价格位置: 16个因子
+  示例: pct_from_high_20, pct_from_low_20, pct_from_high_60, pct_from_low_60, pct_from_high_120
+
+技术指标: 3个因子
+  示例: amplitude, tr, atr_14
+
+涨跌停: 2个因子
+  示例: is_limit_up, is_limit_down
+
+截面中性化: 27个因子
+  示例: daily_return_neutral, log_return_neutral, cum_return_neutral, mtm_5d_neutral, mtm_10d_neutral
+
+未来收益: 4个因子
+  示例: forward_return_1d, forward_return_5d, forward_return_10d, forward_return_20d
+
+行业信息: 4个因子
+  示例: area, industry, act_name, act_ent_type
+

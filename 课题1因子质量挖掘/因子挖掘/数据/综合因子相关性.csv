@@ -1,0 +1,9 @@
+﻿综合因子,未来收益周期,相关系数
+composite_factor_ic,1d,-0.03231733211381138
+composite_factor_ic,5d,-0.04701220467140954
+composite_factor_ic,10d,-0.021805132009115345
+composite_factor_ic,20d,-0.014001946859401
+composite_factor_equal,1d,0.021500615812232754
+composite_factor_equal,5d,0.007907891617183933
+composite_factor_equal,10d,-0.003422046506962443
+composite_factor_equal,20d,-0.011684924708315931

@@ -1,0 +1,7 @@
+综合因子构建说明
+==================================================
+
+IC加权综合因子使用的因子数量: 14
+IC加权综合因子使用的因子: ['mtm_20d', 'pct_from_ma_60', 'mtm_60d', 'mtm_120d', 'pct_from_ma_20', 'pct_from_low_20', 'mtm_5d', 'atr_14', 'amplitude', 'volatility_5d', 'volume_ratio', 'pct_from_high_20', 'volatility_60d', 'volatility_20d']
+
+等权综合因子使用的因子数量: 27

@@ -1,0 +1,18 @@
+新增高阶因子列表
+==================================================
+
+新增因子数量: 13
+
+  - momentum_trend
+  - momentum_acceleration
+  - momentum_reversal
+  - momentum_continuation
+  - vol_term_structure
+  - vol_ratio
+  - vol_change
+  - price_position_20
+  - price_position_bias
+  - volume_price_synergy
+  - volume_anomaly
+  - momentum_quality
+  - volatility_quality
